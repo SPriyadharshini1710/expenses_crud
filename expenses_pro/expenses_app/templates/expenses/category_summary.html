@@ -1,0 +1,18 @@
+
+
+{% extends 'expenses/base.html' %}
+{% block content %}
+{% load static %}
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Total Amount</th>
+    </tr>
+    {% for item in summary %}
+    <tr>
+        <td>{{ item.category }}</td>
+        <td>{{ item.total }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

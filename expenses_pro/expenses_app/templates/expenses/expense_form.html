@@ -1,0 +1,91 @@
+{% extends "expenses/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="form-container">
+    <h2>Add / Edit Expense</h2>
+
+    <form method="post" class="expense-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="date"
+                   value="{{ expense.date|default:'' }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <input type="text" name="category"
+                   placeholder="Food, Travel, Shopping"
+                   value="{{ expense.category|default:'' }}"
+                   required minlength="3">
+        </div>
+
+        <div class="form-group">
+            <label>Amount</label>
+            <input type="number" step="0.01" name="amount"
+                   placeholder="0.00"
+                   value="{{ expense.amount|default:'' }}"
+                   required min="1">
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Expense description"
+                      rows="3"
+                      required>{{ expense.description|default:'' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Payment Mode</label>
+            <select name="payment_mode" required>
+                <option value="">Select</option>
+                <option value="Cash" {% if expense.payment_mode == "Cash" %}selected{% endif %}>Cash</option>
+                <option value="UPI" {% if expense.payment_mode == "UPI" %}selected{% endif %}>UPI</option>
+                <option value="Card" {% if expense.payment_mode == "Card" %}selected{% endif %}>Card</option>
+                <option value="Net Banking" {% if expense.payment_mode == "Net Banking" %}selected{% endif %}>Net Banking</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Merchant Name</label>
+            <input type="text" name="merchant_name"
+                   placeholder="Store / Vendor name"
+                   value="{{ expense.merchant_name|default:'' }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location"
+                   placeholder="City / Place"
+                   value="{{ expense.location|default:'' }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Notes</label>
+            <textarea name="notes"
+                      placeholder="Optional notes"
+                      rows="2">{{ expense.notes|default:'' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Created By</label>
+            <input type="text" name="created_by"
+                   placeholder="Your name"
+                   value="{{ expense.created_by|default:'' }}"
+                   required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Save Expense</button>
+            <a href="/" class="cancel-btn">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

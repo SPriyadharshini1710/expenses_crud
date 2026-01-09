@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{% static 'expenses/style.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="navbar-left">
+        <h1>Expense Tracker</h1>
+    </div>
+
+    <div class="navbar-right">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/create/" class="nav-link">Add Expense</a>
+        <a href="/export-excel/" class="nav-btn">Download Excel</a>
+    </div>
+</div>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

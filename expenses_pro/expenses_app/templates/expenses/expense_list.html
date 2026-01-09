@@ -1,0 +1,24 @@
+ 
+
+{% extends 'expenses/base.html' %}
+{% block content %}
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Actions</th>
+    </tr>
+    {% for e in expenses %}
+    <tr>
+        <td>{{ e.date }}</td>
+        <td>{{ e.category }}</td>
+        <td>{{ e.amount }}</td>
+        <td>
+            <a href="/edit/{{ e.pk }}/">Edit</a> |
+            <a href="/delete/{{ e.pk }}/">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
